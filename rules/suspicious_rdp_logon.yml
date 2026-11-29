@@ -1,0 +1,24 @@
+title: Suspicious Remote Desktop Protocol Logon
+id: 1d8f5a29-4c67-4b38-9e72-6a1d8c3f5b47
+status: experimental
+description: Detects successful Remote Desktop Protocol logons, which may indicate lateral movement using valid credentials.
+references:
+  - https://attack.mitre.org/techniques/T1021/001/
+author: Detection Engineering Lab
+date: 2026-11-21
+tags:
+  - attack.lateral_movement
+  - attack.t1021.001
+  - attack.t1078
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4624
+    LogonType: 10
+  condition: selection
+falsepositives:
+  - Authorized remote administration
+  - Expected remote support activity
+level: medium

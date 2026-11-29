@@ -1,0 +1,27 @@
+title: Suspicious LSASS Access
+id: 3a7d9c15-8e42-4b76-9d18-5f2c7a4e1b93
+status: experimental
+description: Detects process access to LSASS, which may indicate credential dumping activity.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+author: Detection Engineering Lab
+date: 2026-11-21
+tags:
+  - attack.credential_access
+  - attack.t1003.001
+logsource:
+  category: process_access
+  product: windows
+detection:
+  selection:
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess|contains:
+      - '0x1010'
+      - '0x1410'
+      - '0x1fffff'
+  filter_system:
+    SourceImage|endswith: '\wmiprvse.exe'
+  condition: selection and not filter_system
+falsepositives:
+  - Authorized security tools that inspect process memory
+level: high

@@ -1,0 +1,26 @@
+title: Successful Logon After Failed Logons from Same Source IP
+id: e5a7c3b9-64d2-4f18-9b47-2c8d5e1a7f36
+status: experimental
+description: >
+  Detects a successful logon that occurs after failed logon attempts from the same
+  source IP address. This pattern may indicate that an attacker eventually guessed or
+  obtained valid credentials after repeated authentication failures.
+references:
+  - https://attack.mitre.org/techniques/T1110/
+tags:
+  - attack.credential_access
+  - attack.t1110
+logsource:
+  product: windows
+  service: security
+detection:
+  failed_logons:
+    event_id: 4625
+  successful_logon:
+    event_id: 4624
+  condition: failed_logons and successful_logon
+falsepositives:
+  - A user entering an incorrect password before successfully signing in
+  - A user signing in from a new device or network after a temporary authentication issue
+  - A legitimate application retrying authentication after a transient failure
+level: high

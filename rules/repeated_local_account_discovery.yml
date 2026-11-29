@@ -1,0 +1,25 @@
+title: Repeated Local Account Discovery
+id: 4b7e2f91-6c83-4a25-9d47-8e1c3a6f2b58
+status: experimental
+description: >
+  Detects repeated execution of the net user command, which may indicate
+  local account discovery activity. This rule uses synthetic mock telemetry
+  for defensive detection engineering and threat-hunting practice.
+references:
+  - https://attack.mitre.org/techniques/T1087/001/
+tags:
+  - attack.discovery
+  - attack.t1087.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    event_id: 4688
+    process_name: "net.exe"
+    command_line|contains: "net user"
+  condition: selection | count() by computer > 2
+falsepositives:
+  - Authorized system administration or inventory tools that enumerate local accounts
+  - IT support staff performing legitimate account reviews
+level: medium

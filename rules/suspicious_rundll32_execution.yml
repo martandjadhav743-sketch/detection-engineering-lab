@@ -1,0 +1,28 @@
+title: Suspicious Rundll32 Execution
+id: 6b2e4f18-9c73-4d25-a861-7e3c9b5d2f64
+status: experimental
+description: Detects rundll32.exe executing JavaScript, URL, or DLL download functionality, which may indicate malicious execution or payload retrieval.
+references:
+  - https://attack.mitre.org/techniques/T1218/011/
+author: Detection Engineering Lab
+date: 2026-11-21
+tags:
+  - attack.defense_evasion
+  - attack.t1218.011
+  - attack.execution
+  - attack.t1059.007
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\rundll32.exe'
+    CommandLine|contains:
+      - 'javascript:'
+      - 'url.dll'
+      - 'OpenURL'
+      - 'ShellExec'
+  condition: selection
+falsepositives:
+  - Authorized administrative scripts that use Windows shell functionality
+level: high

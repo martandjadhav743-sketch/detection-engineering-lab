@@ -1,0 +1,22 @@
+title: Suspicious WMI Process Execution
+id: 7c3e9b25-4d18-4a67-8f92-1e6a5c8d3b74
+status: experimental
+description: Detects WMI-based process execution, which may indicate remote execution, lateral movement, or post-exploitation activity.
+references:
+  - https://attack.mitre.org/techniques/T1047/
+author: Detection Engineering Lab
+date: 2026-11-21
+tags:
+  - attack.execution
+  - attack.t1047
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\wmic.exe'
+    CommandLine|contains: 'process call create'
+  condition: selection
+falsepositives:
+  - Authorized administrative automation
+level: high

@@ -1,0 +1,25 @@
+title: Suspicious Executable Execution from Downloads
+id: 8d1b4c72-5e39-4f86-9a27-3c7e2b9d4f61
+status: experimental
+description: Detects execution of executable files from user Downloads directories, which may indicate user execution of a malicious file.
+references:
+  - https://attack.mitre.org/techniques/T1204/002/
+author: Detection Engineering Lab
+date: 2026-11-21
+tags:
+  - attack.execution
+  - attack.t1204.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|contains: '\Downloads\'
+    Image|endswith:
+      - '.exe'
+      - '.scr'
+      - '.pif'
+  condition: selection
+falsepositives:
+  - Authorized software installed from a trusted source
+level: medium

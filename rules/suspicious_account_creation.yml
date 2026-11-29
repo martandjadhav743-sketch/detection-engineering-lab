@@ -1,0 +1,24 @@
+title: Suspicious Local Account Creation
+id: 4e9c7b32-1a58-4d63-8f27-9b4e2c6d8a15
+status: experimental
+description: Detects creation of local user accounts, which may indicate persistence, unauthorized access, or account manipulation.
+references:
+  - https://attack.mitre.org/techniques/T1136/001/
+  - https://attack.mitre.org/techniques/T1098/
+author: Detection Engineering Lab
+date: 2026-11-21
+tags:
+  - attack.persistence
+  - attack.t1136.001
+  - attack.t1098
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4720
+  condition: selection
+falsepositives:
+  - Authorized account provisioning
+  - Employee onboarding activity
+level: medium

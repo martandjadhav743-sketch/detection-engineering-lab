@@ -1,0 +1,25 @@
+title: Suspicious Microsoft Defender Exclusion Modification
+id: 5a9e2c18-3b74-4d62-8f15-7c4d9e1b6a83
+status: experimental
+description: Detects attempts to add Microsoft Defender exclusions, which may indicate defense evasion.
+references:
+  - https://attack.mitre.org/techniques/T1562/001/
+author: Detection Engineering Lab
+date: 2026-11-21
+tags:
+  - attack.defense_evasion
+  - attack.t1562.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains:
+      - 'Add-MpPreference'
+      - 'ExclusionPath'
+      - 'ExclusionProcess'
+  condition: selection
+falsepositives:
+  - Authorized security administration
+level: high

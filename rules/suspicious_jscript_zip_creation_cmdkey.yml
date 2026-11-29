@@ -1,0 +1,40 @@
+title: Suspicious JScript ZIP Creation and Credential Manager Use
+id: 7f2a91c4-8b63-4f27-9d61-2c8e4a7b5f31
+status: experimental
+description: >
+    Detects JScript execution through cscript.exe followed by creation of a ZIP
+    archive in the user Temp directory and use of cmdkey.exe with the Windows
+    Shell ZipFolder protocol. This behavior can indicate archive-based execution
+    or staging activity.
+references:
+    - https://attack.mitre.org/techniques/T1059/007/
+    - https://attack.mitre.org/techniques/T1105/
+author: Detection Engineering Lab
+date: 2026/11/21
+tags:
+    - attack.execution
+    - attack.t1059.007
+    - attack.command_and_control
+    - attack.t1105
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection_jscript:
+        EventID: 1
+        Image|endswith: '\cscript.exe'
+        CommandLine|contains: '//e:jscript'
+    selection_zip_file:
+        EventID: 11
+        Image|endswith: '\cscript.exe'
+        TargetFilename|contains|all:
+            - '\AppData\Local\Temp\'
+            - '.zip'
+    selection_cmdkey:
+        EventID: 1
+        Image|endswith: '\cmdkey.exe'
+        CommandLine|contains: 'Microsoft_Windows_Shell_ZipFolder'
+    condition: 1 of selection_*
+falsepositives:
+    - Legitimate scripts that create ZIP archives in user Temp directories
+level: high

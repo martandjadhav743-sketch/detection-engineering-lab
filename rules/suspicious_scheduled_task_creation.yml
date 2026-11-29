@@ -1,0 +1,27 @@
+title: Suspicious Scheduled Task Creation
+id: 5c1e8d24-7a93-4f61-bc82-3d9f7a1e6b44
+status: experimental
+description: Detects creation of scheduled tasks using schtasks.exe, which may indicate persistence or scheduled execution.
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+author: Detection Engineering Lab
+date: 2026-11-21
+tags:
+  - attack.persistence
+  - attack.t1053.005
+  - attack.execution
+  - attack.t1059.003
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|contains:
+      - '/create'
+      - '/sc'
+  condition: selection
+falsepositives:
+  - Authorized administrative task creation
+  - Software installation or maintenance tasks
+level: medium

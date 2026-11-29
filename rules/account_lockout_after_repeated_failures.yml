@@ -1,0 +1,26 @@
+title: Account Lockout After Repeated Failed Logons
+id: c8d4f2b6-91a3-4e27-8d65-3f7b9a2c4e18
+status: experimental
+description: >
+  Detects an account lockout event that follows multiple failed logon attempts for
+  the same account. This pattern may indicate credential guessing, password spraying,
+  or a service using incorrect credentials.
+references:
+  - https://attack.mitre.org/techniques/T1110/
+tags:
+  - attack.credential_access
+  - attack.t1110
+logsource:
+  product: windows
+  service: security
+detection:
+  failed_logons:
+    event_id: 4625
+  account_lockout:
+    event_id: 4740
+  condition: failed_logons and account_lockout
+falsepositives:
+  - A user repeatedly entering an incorrect password before being locked out
+  - A legitimate application using an outdated saved credential
+  - An authorized security control locking an account after failed attempts
+level: high

@@ -1,0 +1,24 @@
+title: User Account Locked Out
+id: 4d9b7e2a-1c83-4f56-9a27-8c3e5b7d1f64
+status: experimental
+description: >
+  Detects when a user account is locked out. This can occur after repeated failed
+  authentication attempts and may indicate credential guessing, an expired password,
+  or a misconfigured service.
+references:
+  - https://attack.mitre.org/techniques/T1110/
+tags:
+  - attack.credential_access
+  - attack.t1110
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    event_id: 4740
+  condition: selection
+falsepositives:
+  - A user intentionally locking their own account after forgetting a password
+  - A legitimate security control locking an account after repeated failed attempts
+  - A service using an outdated saved credential
+level: high
