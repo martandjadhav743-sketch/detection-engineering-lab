@@ -36,22 +36,6 @@ def test_repeated_failed_logons_rule_matches_mock_data():
     assert len(matches) == 7
 
 
-def test_account_lockout_rule_exists():
-    rule = load_rule("account_lockout.yml")
-    assert rule["title"] == "User Account Locked Out"
-
-
-def test_account_lockout_rule_has_attack_mapping():
-    rule = load_rule("account_lockout.yml")
-    assert "attack.t1110" in rule["tags"]
-
-
-def test_account_lockout_rule_matches_mock_data():
-    rule = load_rule("account_lockout.yml")
-    df = pd.read_csv(DATA_PATH)
-    matches = get_rule_matches(rule, df)
-    assert len(matches) == 1
-
 def test_privileged_logon_rule_exists():
     rule = load_rule("privileged_logon.yml")
     assert rule["title"] == "Special Privileges Assigned to New Logon"

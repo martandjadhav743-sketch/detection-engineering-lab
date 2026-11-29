@@ -124,7 +124,7 @@
 
 ## Next phase
 
-## Phase 5: Real-telemetry detection expansion — IN PROGRESS
+## Phase 5: Real-telemetry detection expansion — completed
 
 
 ### Completed
@@ -198,8 +198,8 @@
 - Added detection coverage for PowerShell, scheduled tasks, LSASS access, rundll32, RDP, account creation, Registry Run keys, WMI, user execution, and Defender exclusion activity
 - Created `reports/final-presentation.md`
 - Completed the final presentation summarizing the detection engineering lab
-- Completed final verification: 23 Sigma-style rules, 20 ATT&CK techniques, and 64 passing automated tests
-- Completed final verification: 23 Sigma-style rules, 20 ATT&CK techniques, and 64 passing automated tests
+- Completed final verification: 23 Sigma-style rules, 20 ATT&CK techniques, and 66 passing automated tests
+- Completed final verification: 23 Sigma-style rules, 20 ATT&CK techniques, and 66 passing automated tests
 - Updated `README.md` to document real-telemetry validation, completed deliverables, and final project status
 - Created `reports/rule-tuning-notes.md`
 - Documented false-positive tuning passes for three detection rules
@@ -211,14 +211,43 @@
 64 passed
 ```
 
-## Phase 6: Rule Quality & False Positive Tuning
+## Phase 6: Rule Quality & False Positive Tuning — COMPLETE
 
-- Created `reports/rule-tuning-notes.md`
-- Documented false-positive tuning passes for three detection rules
-- Added a justified true-positive closure classification to `reports/incident-case-kerberos-password-spray.md`
-- Added a justified true-positive closure classification to `reports/incident-case-jscript-zip-creation.md`
-- Confirmed that all incident case reports include justified closure classifications
-- Added external references for key indicators and behaviors in `reports/ioc-research-notes.md`
-- Added Not Covered coverage entries for ransomware impact, cloud-storage exfiltration, and credential-store access
-- Updated the coverage-matrix test to correctly allow Not Covered entries without supporting rule IDs
-- Expanded `docs/data-dictionary.md` to document four telemetry sources, including mock CSV, Windows Security EVTX, and Sysmon EVTX data
+### Phase 6 completion
+
+- Completed rule-quality and false-positive tuning documentation
+- Documented tuning decisions for three detection rules
+- Confirmed justified closure classifications in both incident case reports
+- Added external references to IOC research notes
+- Documented Not Covered ATT&CK techniques and supporting threat-hunt coverage
+- Expanded the data dictionary to cover mock CSV, Windows Security EVTX, and Sysmon EVTX telemetry
+- Added a real-telemetry validation matrix covering all 23 Sigma rules
+- Confirmed four real-telemetry validation reports and 66 passing automated tests
+
+## Phase 7: Final verification — IN PROGRESS
+
+### Final verification results
+
+- Automated tests: 66 passed
+- Sigma-style detection rules: 23
+- Report files: 19
+- ATT&CK techniques covered: 20
+- Threat hunts completed: 2
+- Incident case reports completed: 2
+- Incident-response playbooks completed: 3
+
+### Verification commands
+
+```text
+pytest
+dir /b rules\*.yml | find /c /v ""
+dir /b reports\*.md | find /c /v ""
+```
+
+### Verification output
+
+```text
+66 passed
+23
+19
+```

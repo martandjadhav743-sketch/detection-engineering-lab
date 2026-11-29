@@ -1,0 +1,8 @@
+timestamp,computer,event_id,process_name,command_line,user
+2026-01-01T10:00:00,WS03,4688,net.exe,net user,jsmith
+2026-01-01T10:01:00,WS03,4688,net.exe,net user /domain,jsmith
+2026-01-01T10:02:00,WS03,4688,net.exe,net user administrator,jsmith
+2026-01-01T10:03:00,WS04,4688,net.exe,net user,mbrown
+2026-01-01T10:04:00,WS04,4688,net.exe,net user /domain,mbrown
+2026-01-01T10:05:00,WS04,4688,net.exe,net user guest,mbrown
+2026-01-01T10:06:00,WS03,4688,explorer.exe,explorer.exe,jsmith
